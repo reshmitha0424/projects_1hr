@@ -1,0 +1,102 @@
+I have downloaded a data set - retail sales dataset from Kaggle
+
+->conversion of the dataset to a proper excel table:
+Click anywhere inside the data
+Press Ctrl + T
+Make sure “My table has headers” is checked
+Click OK
+
+->Change the Table name:
+Click anywhere inside the table
+Click on Design 
+Then rename the table name - Retail_Data
+
+-> basic Data Cleaning 
+1. Check for duplicates
+Click anywhere in table
+Go to Data → Remove Duplicates
+Select Transaction ID only
+Click OK
+
+2. Adding a new column - verify total amount
+to the right of the last column, type "Check total"
+in the first row type the formula => [@Quantity]*[@[Price per Unit]]
+it will use this formula and autofill the whole column. 
+or we can simply use G2*H2 
+
+3. Check if the Total amount column values and Check total column values match. 
+If they match the dataset is clean and calculations are correct.
+They matched. 
+
+
+-> Create New Analytical Columns
+1. Create Month column
+Add new column called "Month"
+in the first row type this -> =TEXT([@Date],"mmm")
+it will auto fill with the first 3 letters of respective month names. 
+
+2. Create Age Group column
+Add new column called "Age group"
+in the first row type this -> =IF(A1<20,"Teen",IF(A1<30,"Young Adult",IF(A1<45,"Adult","Senior")))
+
+
+-> Create revenue Category
+Create a new column called "Revenue Type"
+in the first row type this -> =IF([@[Total Amount]]<100, "Low", IF([@[Total Amount]]<500, "Medium", "High"))
+
+-> Create Profit Column
+Create a new column called "Profit"
+in the first row type this -> =[@[Total Amount]]*0.3
+Profit = 30% of Total Amount. 
+
+-> Create First Pivot Table - Sales by Product Category
+
+Click anywhere inside table
+Go to Insert → PivotTable
+Select From Table/Range
+Choose New Worksheet
+Click OK
+
+Now in Pivot fields:
+Drag Product Category → Rows
+Drag Total Amount → Values
+Make sure Values is set to Sum.
+
+2. Add Profit to Same Pivot
+
+Drag Profit → Values
+Make sure it shows Sum of Profit
+
+3. Sort by Highest Sales
+
+Click any number under Sum of Total Amount
+Right click
+Sort → Largest to Smallest
+
+We want to see which category generates most revenue. - Electronics
+
+-> Create Second Pivot – Monthly Sales Trend
+Go back to your Raw_Data sheet
+Click anywhere inside table
+Insert → PivotTable → New Worksheet
+Created a new Pivot Table
+
+Dragged Month → Rows
+Dragged Total Amount → Values (Sum)
+
+Created a Month No column to fix sorting
+Sorted months in Jan → Dec order
+Removed Month No from display
+
+Final output: Total Sales by Month
+
+-> Create Pivot Chart (Monthly Trend)
+
+Click inside the Monthly pivot
+Go to Insert → Line Chart → 2D Line
+This creates a Monthly Sales Trend Chart.
+
+1. Clean the Chart 
+Click the chart title → change it to:Monthly Sales Trend
+Click legend “Total” → delete it (since only one line)
+Right click vertical axis → Format Axis → Number -> select number in category and 0 decimal places
